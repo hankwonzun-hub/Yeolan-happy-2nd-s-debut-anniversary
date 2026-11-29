@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 2nd Debut Anniversary ✨</title>
+  <style>
+    :root {
+      --primary: #ff6b9d;
+      --secondary: #845ec2;
+      --bg: #fff6fa;
+      --card: #ffffff;
+      --text: #2d233a;
+      --muted: #766b85;
+      --gradient: linear-gradient(135deg, #ff6b9d 0%, #845ec2 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+    /* Navbar */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 8%; border-bottom: 1px solid rgba(132, 94, 194, 0.12);
+    }
+    .logo { font-weight: 800; font-size: 1.2rem; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-links { display: flex; gap: 18px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--primary); }
+    .btn-setting {
+      background: var(--gradient); color: #fff; border: none; padding: 7px 14px;
+      border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+
+    /* Hero */
+    header {
+      text-align: center; padding: 70px 20px 55px;
+      background: radial-gradient(circle at top, #ffe2ee 0%, var(--bg) 70%);
+    }
+    .badge {
+      display: inline-block; padding: 6px 16px; border-radius: 99px;
+      background: rgba(255, 107, 157, 0.15); color: var(--primary);
+      font-weight: 700; font-size: 0.85rem; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.2; margin-bottom: 14px; }
+    h1 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { max-width: 620px; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem; }
+
+    /* Countdown */
+    .counter-box {
+      display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .time-card {
+      background: var(--card); padding: 14px 20px; border-radius: 16px; min-width: 85px;
+      box-shadow: 0 8px 24px rgba(132, 94, 194, 0.08);
+    }
+    .time-card b { display: block; font-size: 1.6rem; color: var(--secondary); }
+    .time-card span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Container */
+    section { max-width: 1000px; margin: 0 auto; padding: 50px 20px; }
+    .section-title { text-align: center; margin-bottom: 32px; }
+    .section-title h2 { font-size: 1.9rem; margin-bottom: 6px; }
+    .section-title p { color: var(--muted); }
+
+    /* Cards & Grid */
+    .card {
+      background: var(--card); border-radius: 22px; padding: 26px;
+      box-shadow: 0 10px 30px rgba(45, 35, 58, 0.06);
+      border: 1px solid rgba(132, 94, 194, 0.08);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+
+    /* Quiz */
+    .quiz-option {
+      display: block; width: 100%; text-align: left; padding: 13px 16px; margin: 10px 0;
+      border-radius: 14px; border: 2px solid #efe9f7; background: #faf8fd;
+      cursor: pointer; font-weight: 600; transition: 0.2s;
+    }
+    .quiz-option:hover { border-color: var(--primary); background: #fff0f6; }
+    .quiz-option.correct { background: #dcfce7; border-color: #22c55e; color: #166534; }
+    .quiz-option.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+
+    /* Mini Games */
+    .gacha-card {
+      min-height: 190px; border-radius: 18px; padding: 24px; text-align: center;
+      background: linear-gradient(135deg, #2d1b4e, #5c2a7a); color: #fff;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      margin-bottom: 16px; transition: transform 0.35s;
+    }
+    .gacha-card.pop { transform: scale(1.03); }
+    .rarity {
+      font-size: 0.75rem; font-weight: 800; padding: 4px 12px; border-radius: 99px;
+      background: #ffd166; color: #2d1b4e; margin-bottom: 10px;
+    }
+
+    /* Catch Heart Game */
+    #game-area {
+      position: relative; height: 220px; background: linear-gradient(180deg, #fff0f7, #f3e8ff);
+      border-radius: 16px; overflow: hidden; border: 2px dashed #e2c6ff;
+      user-select: none; margin-bottom: 14px;
+    }
+    .falling-item {
+      position: absolute; font-size: 28px; cursor: pointer; transition: transform 0.1s;
+    }
+    .falling-item:active { transform: scale(1.4); }
+
+    /* Buttons */
+    .btn {
+      background: var(--gradient); color: #fff; border: none; padding: 11px 22px;
+      border-radius: 14px; font-weight: 700; cursor: pointer; font-size: 0.95rem;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    /* Guestbook */
+    .guestbook-form { display: grid; gap: 12px; margin-bottom: 28px; }
+    input, textarea, select {
+      width: 100%; padding: 12px 15px; border-radius: 12px;
+      border: 1.5px solid #e6def2; font-size: 0.95rem; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--primary); }
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+    .note-item {
+      padding: 18px; border-radius: 18px; position: relative;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05); animation: fadeIn 0.3s ease;
+    }
+    .note-header { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 8px; font-size: 0.9rem; }
+    .note-tag { font-size: 0.75rem; padding: 2px 8px; border-radius: 8px; background: rgba(255,255,255,0.7); }
+    .like-btn {
+      margin-top: 10px; background: rgba(255,255,255,0.75); border: none;
+      padding: 5px 11px; border-radius: 99px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    }
+
+    /* Modal */
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(20, 12, 32, 0.55);
+      justify-content: center; align-items: center; z-index: 200; padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-box { background: #fff; padding: 26px; border-radius: 22px; max-width: 420px; width: 100%; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    footer { text-align: center; padding: 36px 20px; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh điều hướng -->
+  <nav>
+    <div class="logo">✨ 2ND ANNIVERSARY</div>
+    <div class="nav-links">
+      <a href="#quiz">Câu hỏi</a>
+      <a href="#games">Trò chơi</a>
+      <a href="#guestbook">Lưu bút</a>
+      <button class="btn-setting" onclick="openModal()">⚙️ Tùy chỉnh Idol</button>
+    </div>
+  </nav>
+
+  <!-- Banner chính -->
+  <header>
+    <div class="badge">🎉 HAPPY 2 YEARS DEBUT</div>
+    <h1>2 Năm Rực Rỡ Cùng <span id="display-idol">IDOL</span></h1>
+    <p class="subtitle">
+      Cảm ơn vì đã xuất hiện, tỏa sáng và đồng hành cùng <strong id="display-fandom">Fandom</strong> suốt chặng đường 730 ngày vừa qua!
+    </p>
+
+    <div class="counter-box">
+      <div class="time-card"><b id="days">730</b><span>Ngày bên nhau</span></div>
+      <div class="time-card"><b id="hours">00</b><span>Giờ</span></div>
+      <div class="time-card"><b id="minutes">00</b><span>Phút</span></div>
+      <div class="time-card"><b id="seconds">00</b><span>Giây</span></div>
+    </div>
+  </header>
+
+  <!-- Phần 1: Câu hỏi tương tác -->
+  <section id="quiz">
+    <div class="section-title">
+      <h2>💌 Bạn Hiểu <span class="idol-inline">Idol</span> Bao Nhiêu?</h2>
+      <p>Thử trả lời nhanh mấy câu hỏi kỷ niệm 2 năm xem độ "cứng" của fan tới đâu nha!</p>
+    </div>
+
+    <div class="card" id="quiz-box">
+      <p style="font-size:0.85rem; color:var(--primary); font-weight:700;" id="quiz-progress">Câu 1 / 4</p>
+      <h3 id="quiz-question" style="margin: 8px 0 14px;"></h3>
+      <div id="quiz-options"></div>
+      <div id="quiz-result" style="display:none; text-align:center; padding:16px 0;">
+        <h3 id="result-title" style="margin-bottom:8px;"></h3>
+        <p id="result-desc" style="color:var(--muted); margin-bottom:16px;"></p>
+        <button class="btn" onclick="restartQuiz()">Chơi lại Quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phần 2: Mini Games -->
+  <section id="games">
+    <div class="section-title">
+      <h2>🎮 Góc Trò Chơi Kỷ Niệm</h2>
+      <p>Rút thẻ ký ức ngẫu nhiên hoặc thử tay bắt thật nhiều trái tim gửi tặng thần tượng</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- Game 1: Bóc túi mù thẻ kỷ niệm -->
+      <div class="card">
+        <h3 style="margin-bottom:12px;">🃏 Bóc Túi Mù Ký Ức 2 Năm</h3>
+        <div class="gacha-card" id="gacha-display">
+          <span class="rarity">SẴN SÀNG</span>
+          <p>Bấm nút bên dưới để mở một mảnh ký ức đặc biệt!</p>
+        </div>
+        <button class="btn" style="width:100%;" onclick="pullGacha()">✨ Rút Thẻ Kỷ Niệm</button>
+      </div>
+
+      <!-- Game 2: Hứng tim -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3>💖 Gom Tim Tặng Idol</h3>
+          <span style="font-weight:700; color:var(--primary);">Điểm: <span id="heart-score">0</span> | <span id="heart-time">15</span>s</span>
+        </div>
+        <div id="game-area"></div>
+        <button class="btn" style="width:100%;" id="start-heart-btn" onclick="startHeartGame()">Bắt đầu chơi (15s)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phần 3: Sổ lưu bút & Tâm sự -->
+  <section id="guestbook">
+    <div class="section-title">
+      <h2>📖 Sổ Lưu Bút & Góc Tâm Sự</h2>
+      <p>Gửi lại một lời chúc mừng 2 năm debut hoặc những điều bạn muốn tâm sự cùng <span class="idol-inline">Idol</span></p>
+    </div>
+
+    <div class="card guestbook-form">
+      <div class="grid-2">
+        <input type="text" id="sender-name" placeholder="Tên / Biệt danh của bạn..." />
+        <select id="note-type">
+          <option value="💌 Lời chúc 2 năm">💌 Lời chúc mừng 2 năm</option>
+          <option value="🌙 Góc tâm sự">🌙 Góc tâm sự nhỏ</option>
+          <option value="✨ Kỷ niệm nhớ nhất">✨ Kỷ niệm đáng nhớ</option>
+        </select>
+      </div>
+      <textarea id="sender-msg" rows="3" placeholder="Viết lời chúc hoặc tâm sự của bạn tại đây..."></textarea>
+      <button class="btn" onclick="addNote()">Gửi Lên
+                
